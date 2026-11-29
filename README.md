@@ -30,7 +30,7 @@ Pick one:
 - **Wally** (Rojo projects): add to your `wally.toml`
   ```toml
   [dependencies]
-  LocalRobloxRelay = "yourname/local-roblox-relay@1.0.0"
+  LocalRobloxRelay = "ro-bura/local-roblox-relay@1.0.0"
   ```
   then `wally install` and `require(Packages.LocalRobloxRelay)`.
 - **Model file**: download `LocalRobloxRelay.rbxm` from the GitHub releases and drop it
