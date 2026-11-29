@@ -1,0 +1,7 @@
+# build outputs (attach LocalRobloxRelay.rbxm to GitHub releases instead)
+build/
+*.rbxm
+*.rbxmx
+Packages/
+wally.lock
+sourcemap.json

@@ -1,0 +1,13 @@
+[package]
+# Wally scopes are your GitHub user/org name (lowercase). Replace "yourname" before publishing.
+name = "yourname/local-roblox-relay"
+description = "Read public *.roblox.com web APIs from Roblox Studio plugins via a local relay or a proxy site. Unofficial, not affiliated with Roblox Corporation."
+version = "1.0.0"
+license = "CC0-1.0"
+authors = []
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+# only the ModuleScript goes into the package; the relay programs are downloaded separately
+exclude = ["relay", "build", "*.rbxm", "*.rbxmx"]
+
+[dependencies]
