@@ -1,0 +1,41 @@
+# Push a v* tag -> build the module .rbxm and create a GitHub Release with it
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rojo
+        run: |
+          version=$(grep -oP 'rojo-rbx/rojo@\K[0-9.]+' rokit.toml)
+          curl -sSfL -o rojo.zip "https://github.com/rojo-rbx/rojo/releases/download/v${version}/rojo-${version}-linux-x86_64.zip"
+          unzip -q rojo.zip -d "$RUNNER_TEMP/rojo"
+          chmod +x "$RUNNER_TEMP/rojo/rojo"
+          echo "$RUNNER_TEMP/rojo" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: rojo build default.project.json -o LocalRobloxRelay.rbxm
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cat > notes.md <<EOF
+          - \`LocalRobloxRelay.rbxm\`: the Luau module. Drop it into your plugin.
+          - Relay programs (in the source zip): \`relay/start-relay.cmd\` (Windows, double-click) or \`node relay/relay.js\`
+          - Wally: \`LocalRobloxRelay = "ro-bura/local-roblox-relay@${version}"\`
+
+          Unofficial; not affiliated with Roblox Corporation. CC0 1.0.
+          EOF
+          gh release create "$GITHUB_REF_NAME" LocalRobloxRelay.rbxm --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes

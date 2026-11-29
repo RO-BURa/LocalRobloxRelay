@@ -6,6 +6,6 @@ license = "CC0-1.0"
 authors = ["RO_BURa"]
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
-exclude = ["relay", "build", "*.rbxm", "*.rbxmx"]
+exclude = ["relay", "build", ".github", "*.rbxm", "*.rbxmx"]
 
 [dependencies]
